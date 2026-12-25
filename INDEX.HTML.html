@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>URBAN GOLA — Your Local Shopping &amp; Delivery Store</title>
+  <meta name="description" content="Shop Stationery, Clothes, Mobile Accessories, Jewellery, Snacks, and Fast Food from URBAN GOLA in Gola Bazar. Free delivery up to 2 KM, ₹7 per additional KM." />
+  <style>
+    :root {
+      --red-900: #7f1d1d;
+      --red-800: #991b1b;
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --red-50: #fef2f2;
+      --red-100: #fee2e2;
+      --ink: #18181b;
+      --muted: #52525b;
+      --subtle: #71717a;
+      --line: #e4e4e7;
+      --surface: #fafafa;
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(24,24,27,0.06), 0 1px 2px rgba(24,24,27,0.04);
+      --shadow-lg: 0 12px 32px rgba(24,24,27,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: Georgia, "Times New Roman", serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .hidden { display: none !important; }
+
+    /* Top bar */
+    .promo {
+      background: var(--red-800);
+      color: var(--white);
+      font-size: 12px;
+      text-align: center;
+      padding: 7px 16px;
+      font-weight: 500;
+    }
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      height: 64px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      border: 0;
+      background: none;
+      color: var(--ink);
+    }
+    .brand span { color: var(--red-700); }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav button {
+      background: none;
+      border: 0;
+      color: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      padding: 4px 0;
+    }
+    .nav button:hover, .nav button.active { color: var(--red-700); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      transition: background 160ms, border-color 160ms, color 160ms;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--red-700); color: var(--white); }
+    .btn-primary:hover:not(:disabled) { background: var(--red-800); }
+    .btn-outline { background: var(--white); color: var(--ink); border-color: #d4d4d8; }
+    .btn-outline:hover:not(:disabled) { border-color: var(--red-700); color: var(--red-700); }
+    .btn-white { background: var(--white); color: var(--red-800); }
+    .btn-white:hover { background: var(--red-50); }
+    .btn-ghost { background: transparent; color: var(--muted); border: 0; min-height: 36px; padding: 6px 10px; }
+    .btn-ghost:hover { color: var(--red-700); background: var(--surface); }
+    .btn-block { width: 100%; }
+    .btn-lg { min-height: 46px; padding: 11px 22px; font-size: 14px; }
+
+    /* Search row */
+    .search-bar {
+      border-top: 1px solid var(--line);
+      background: var(--white);
+      padding: 10px 0;
+    }
+    .search-row { display: flex; gap: 8px; max-width: 680px; margin: 0 auto; }
+
+    /* Inputs */
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 600; color: #3f3f46; }
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--white);
+      border: 1px solid #d4d4d8;
+      border-radius: 8px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--red-700); }
+    .textarea { min-height: 76px; resize: vertical; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--red-800) 0%, var(--red-900) 100%);
+      color: var(--white);
+      padding: 56px 0;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .kicker { font-size: 12px; font-weight: 600; color: var(--red-100); margin-bottom: 12px; }
+    .hero h1 {
+      font-size: clamp(32px, 4.5vw, 52px);
+      line-height: 1.08;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .hero p { font-size: 16px; color: rgba(255,255,255,0.9); max-width: 520px; margin-bottom: 24px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .hero-tagline { font-size: 12px; color: rgba(254,226,226,0.9); border-top: 1px solid rgba(255,255,255,0.2); padding-top: 14px; }
+    .hero-card {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 16px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .hero-tile {
+      background: var(--white);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 0;
+      text-align: left;
+      transition: transform 160ms;
+    }
+    .hero-tile:hover { transform: translateY(-2px); color: var(--red-700); }
+    .hero-tile small { display: block; font-size: 11px; color: var(--subtle); font-weight: 400; margin-top: 4px; }
+
+    /* Value strip */
+    .value-strip { border-bottom: 1px solid var(--line); background: var(--white); }
+    .value-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 20px 0; }
+    .value-item strong { display: block; font-size: 14px; }
+    .value-item span { font-size: 12px; color: var(--subtle); }
+
+    /* Sections */
+    .section { padding: 64px 0; }
+    .section-alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+    .section-label { font-size: 12px; font-weight: 600; color: var(--red-700); margin-bottom: 6px; }
+    .section-title { font-size: clamp(26px, 3vw, 36px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+    .section-sub { font-size: 15px; color: var(--muted); max-width: 640px; margin-top: 10px; }
+
+    /* Grids */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 180ms, box-shadow 180ms;
+    }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(24,24,27,0.06); }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .art-box {
+      aspect-ratio: 4/3;
+      background: #f4f4f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .save-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255,255,255,0.95);
+      color: var(--red-700);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .meta { font-size: 12px; color: var(--subtle); margin-bottom: 6px; }
+    .prod-title { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.35; min-height: 40px; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #f4f4f5; }
+    .price { font-size: 18px; font-weight: 700; }
+    .mrp { font-size: 13px; color: #a1a1aa; text-decoration: line-through; }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+
+    /* Tabs */
+    .seg-tabs { display: inline-flex; gap: 4px; background: #f4f4f5; padding: 4px; border-radius: 8px; flex-wrap: wrap; }
+    .seg-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 6px;
+    }
+    .seg-tab.active { background: var(--white); color: var(--ink); box-shadow: var(--shadow); }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #f4f4f5; }
+    th { background: var(--surface); font-size: 12px; color: var(--muted); font-weight: 600; }
+    .right { text-align: right; }
+    .tr-highlight { background: var(--red-50); font-weight: 600; }
+
+    /* Notices */
+    .alert { padding: 12px 14px; border-radius: 8px; font-size: 13px; border: 1px solid var(--line); background: var(--surface); }
+    .alert-red { background: var(--red-50); border-color: #fecaca; color: var(--red-900); }
+    .alert-amber { background: #fffbeb; border-color: #fde68a; color: #78350f; }
+
+    /* Cart Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(24,24,27,0.45);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer {
+      width: 100%;
+      max-width: 420px;
+      background: var(--white);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+    .drawer-head { padding: 16px 20px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
+    .drawer-foot { padding: 18px 20px; border-top: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 10px; }
+    .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f4f4f5; }
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid #d4d4d8; border-radius: 6px; overflow: hidden; }
+    .qty-box button { border: 0; background: var(--white); width: 28px; height: 28px; font-weight: 700; }
+    .qty-box span { width: 28px; text-align: center; font-size: 12px; font-weight: 600; }
+
+    /* Step tracker */
+    .tracker-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 18px 0; }
+    .step-node { text-align: center; font-size: 12px; color: #a1a1aa; }
+    .step-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #d4d4d8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 6px;
+      background: var(--white);
+      color: var(--subtle);
+    }
+    .step-node.done { color: var(--ink); font-weight: 600; }
+    .step-node.done .step-circle { background: var(--red-700); border-color: var(--red-700); color: var(--white); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 80;
+      background: var(--ink);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Footer */
+    .footer { background: #09090b; color: #d4d4d8; padding: 52px 0 24px; margin-top: 40px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; padding-bottom: 32px; border-bottom: 1px solid #27272a; }
+    .footer h4 { font-size: 12px; font-weight: 600; color: var(--white); margin-bottom: 12px; }
+    .footer button, .footer a { display: block; background: none; border: 0; color: #a1a1aa; font-size: 13px; padding: 4px 0; text-align: left; }
+    .footer button:hover, .footer a:hover { color: var(--white); }
+    .footer-bottom { padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: #71717a; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid, .footer-grid, .grid-4 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .nav { display: none; }
+      .value-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .hero-grid, .grid-3, .grid-2, .grid-4, .footer-grid, .tracker-steps { grid-template-columns: 1fr; }
+      .hero { padding: 36px 0; }
+      .section { padding: 44px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="promo">
+    Free home delivery within <span id="promo-km">2</span> KM of Gola Bazar · ₹<span id="promo-rate">7</span> per additional KM (rounded up)
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <button class="brand serif" onclick="go('home')">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#b91c1c"/>
+          <circle cx="18" cy="18" r="9.5" stroke="#fff" stroke-width="2.2"/>
+          <path d="M14 14.5V19C14 21.2 15.8 23 18 23C20.2 23 22 21.2 22 19V14.5" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/>
+        </svg>
+        URBAN <span>GOLA</span>
+      </button>
+
+      <nav class="nav" aria-label="Main navigation">
+        <button onclick="openCategory('all')">Shop</button>
+        <button onclick="jumpSection('categories')">Categories</button>
+        <button onclick="go('track')">Track Order</button>
+        <button onclick="jumpSection('delivery')">Delivery</button>
+        <button onclick="jumpSection('support')">Support</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost" onclick="toggleSearch()" aria-label="Search">Search</button>
+        <button class="btn btn-ghost" id="account-btn" onclick="go(state.user && state.user.role === 'admin' ? 'admin' : 'account')">Account</button>
+        <button class="btn btn-primary" onclick="openCart()">Cart (<span id="cart-count" class="tnum">0</span>)</button>
+      </div>
+    </div>
+
+    <div id="search-panel" class="search-bar hidden">
+      <div class="container">
+        <div class="search-row">
+          <input id="search-input" class="input" type="text" placeholder="Search stationery, clothes, earbuds, jhumkas, snacks, burgers..." oninput="onSearchInput(this.value)" />
+          <button class="btn btn-outline" onclick="clearSearch()">Clear</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand serif" style="color:#fff;margin-bottom:10px;">URBAN <span style="color:#fca5a5;">GOLA</span></div>
+          <p style="font-size:13px;color:#a1a1aa;max-width:340px;margin-bottom:12px;">
+            Your Local Shopping &amp; Delivery Store in Gola Bazar, India. Shop Easy • Order Fast • Home Delivery.
+          </p>
+          <p style="font-size:12px;color:#a1a1aa;" class="mono">Ayush: 9695176228 · Anuj: 9118270901</p>
+        </div>
+        <div>
+          <h4>Categories</h4>
+          <div id="footer-cats"></div>
+        </div>
+        <div>
+          <h4>Customer Care</h4>
+          <button onclick="go('track')">Track Order</button>
+          <button onclick="jumpSection('delivery')">Delivery Charges (₹7/KM)</button>
+          <button onclick="jumpSection('support')">Customer Support</button>
+          <button onclick="go('account')">Customer Account</button>
+        </div>
+        <div>
+          <h4>Store Owners</h4>
+          <button class="btn btn-outline" style="background:transparent;color:#fff;border-color:#3f3f46;margin-bottom:8px;" onclick="go(state.user && state.user.role === 'admin' ? 'admin' : 'admin-login')">Admin Login</button>
+          <p style="font-size:11px;color:#71717a;">Standalone HTML edition. Data saves locally in your browser via localStorage.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> URBAN GOLA · Gola Bazar, Gorakhpur, UP, India</span>
+        <span>Daily · 8:30 AM – 9:30 PM</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="cart-modal" class="overlay hidden" onclick="if(event.target===this) closeCart()">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <div>
+          <h3 class="serif" style="font-size:20px;">Your Shopping Bag</h3>
+          <small style="color:var(--subtle);" id="cart-subtitle">0 items</small>
+        </div>
+        <button class="btn btn-ghost" onclick="closeCart()">Close</button>
+      </div>
+      <div class="drawer-body" id="cart-body"></div>
+      <div class="drawer-foot" id="cart-foot"></div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const AUTHORIZED_ADMINS = {
+      '9695176228': { name: 'Ayush', title: 'First Owner' },
+      '9118270901': { name: 'Anuj', title: 'Second Owner' }
+    };
+    const SHOP_LAT = 26.3519;
+    const SHOP_LNG = 83.3372;
+    const ROAD_FACTOR = 1.25;
+    const STATUS_SEQ = ['Order Placed','Order Accepted','Preparing Order','Out for Delivery','Delivered'];
+    const ALL_STATUSES = [...STATUS_SEQ, 'Cancelled'];
+    const STORAGE_KEY = 'urban_gola_standalone_v1';
+
+    const LANDMARKS = [
+      { label: 'Gola Bazar Main Chowk', km: 0.6 },
+      { label: 'Gola Bus Stand', km: 1.4 },
+      { label: 'Hospital Road', km: 1.9 },
+      { label: 'Ram Janki Nagar', km: 2.3 },
+      { label: 'Saraya Turn', km: 3.4 },
+      { label: 'Belghat Road Crossing', km: 4.7 },
+      { label: 'Barhalganj Link', km: 6.0 },
+      { label: 'Kauriram Road', km: 9.4 }
+    ];
+
+    function defaultDB() {
+      return {
+        settings: {
+          freeDeliveryKm: 2,
+          extraKmRate: 7,
+          maxDeliveryKm: 25,
+          upiId: 'urbangola@upi',
+          address: 'Main Market, Gola Bazar, Gorakhpur, UP 273408'
+        },
+        categories: [
+          { id: 'stationery', name: 'Stationery', desc: 'Notebooks, pens, sketchpads, and study essentials.' },
+          { id: 'clothes', name: 'Clothes', desc: 'Crisp cotton shirts, knitwear, and local apparel.' },
+          { id: 'mobile-accessories', name: 'Mobile Accessories', desc: 'Earbuds, cases, fast chargers, and power banks.' },
+          { id: 'jewellery', name: 'Jewellery', desc: 'Gold-plated jhumkas, necklaces, and carved bangles.' },
+          { id: 'snacks', name: 'Snacks', desc: 'Roasted cashews, spiced namkeen, and tea-time mixes.' },
+          { id: 'fast-food', name: 'Fast Food', desc: 'Crispy cheese burgers, masala fries, and hot dips.' }
+        ],
+        products: [
+          { id: 'p1', cat: 'stationery', name: 'Crimson Linen Hardcover Notebook', price: 399, discount: 299, stock: 42, unit: 'A5 · 192 Pages', feat: true, best: true },
+          { id: 'p2', cat: 'stationery', name: 'Brushed Brass Fountain Pen Set', price: 649, discount: 499, stock: 18, unit: '1 Pen + 2 Refills', feat: false, best: false },
+          { id: 'p3', cat: 'stationery', name: 'Charcoal Artist Sketchpad', price: 349, discount: 269, stock: 27, unit: '60 Sheets', feat: false, best: false },
+          { id: 'p4', cat: 'clothes', name: 'Cable-Knit Crimson Pullover', price: 1699, discount: 1299, stock: 16, unit: 'Sizes S–XL', feat: true, best: true },
+          { id: 'p5', cat: 'clothes', name: 'Signature White Oxford Shirt', price: 1299, discount: 999, stock: 24, unit: 'Regular Fit', feat: true, best: false },
+          { id: 'p6', cat: 'clothes', name: 'Charcoal Structured Overshirt', price: 2199, discount: 1749, stock: 11, unit: 'Unisex', feat: false, best: true },
+          { id: 'p7', cat: 'mobile-accessories', name: 'True Wireless Matte Earbuds', price: 1999, discount: 1399, stock: 22, unit: 'Bluetooth 5.3', feat: true, best: true },
+          { id: 'p8', cat: 'mobile-accessories', name: 'Burgundy Soft-Touch Phone Case', price: 499, discount: 349, stock: 50, unit: 'Universal', feat: false, best: false },
+          { id: 'p9', cat: 'mobile-accessories', name: '10000mAh Slim Metal Power Bank', price: 1499, discount: 1149, stock: 19, unit: '20W Fast Charge', feat: false, best: true },
+          { id: 'p10', cat: 'jewellery', name: 'Heritage Pearl Gold Jhumkas', price: 999, discount: 749, stock: 15, unit: '1 Pair', feat: true, best: true },
+          { id: 'p11', cat: 'jewellery', name: 'Layered Temple Pendant Necklace', price: 1299, discount: 949, stock: 12, unit: 'Adjustable', feat: true, best: false },
+          { id: 'p12', cat: 'jewellery', name: 'Carved Stone Bangle Trio', price: 899, discount: 679, stock: 20, unit: 'Set of 3', feat: false, best: false },
+          { id: 'p13', cat: 'snacks', name: 'Pepper Roasted Whole Cashews', price: 380, discount: 319, stock: 35, unit: '200g Pouch', feat: false, best: true },
+          { id: 'p14', cat: 'snacks', name: 'Gola Special Masala Namkeen Mix', price: 180, discount: 149, stock: 60, unit: '250g Pack', feat: false, best: true },
+          { id: 'p15', cat: 'snacks', name: 'Festive Snack Tasting Duo', price: 540, discount: 439, stock: 25, unit: '450g Combo', feat: false, best: false },
+          { id: 'p16', cat: 'fast-food', name: 'Urban Crispy Cheese Burger', price: 179, discount: 139, stock: 40, unit: 'Served Hot', feat: true, best: true },
+          { id: 'p17', cat: 'fast-food', name: 'Peri-Peri Masala French Fries', price: 129, discount: 99, stock: 55, unit: 'Regular', feat: false, best: true },
+          { id: 'p18', cat: 'fast-food', name: 'Burger & Fries Meal Box', price: 299, discount: 219, stock: 30, unit: 'Combo', feat: false, best: false }
+        ],
+        customers: [],
+        orders: [],
+        tickets: [],
+        seq: 1001,
+        tseq: 101
+      };
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? Object.assign(defaultDB(), JSON.parse(raw)) : defaultDB();
+      } catch { return defaultDB(); }
+    }
+    function saveDB() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch {}
+    }
+
+    let db = loadDB();
+    let state = {
+      view: 'home',
+      catSlug: 'all',
+      filter: 'featured',
+      search: '',
+      cart: [],
+      user: null,
+      distKm: 3.4,
+      lat: null,
+      lng: null,
+      liveShared: false,
+      lastOrder: null,
+      trackId: '',
+      otpStep: 'mobile',
+      otpMobile: '',
+      otpCode: '',
+      adminTab: 'overview',
+      editId: null
+    };
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+    function selling(p) { return (p.discount && p.discount < p.price) ? p.discount : p.price; }
+    function catName(id) { return (db.categories.find(c => c.id === id) || {}).name || 'Store'; }
+
+    function calcFee(km) {
+      const safe = Math.max(0, Math.round(km * 100) / 100);
+      const billed = safe === 0 ? 0 : Math.ceil(safe);
+      const extra = billed <= db.settings.freeDeliveryKm ? 0 : billed - db.settings.freeDeliveryKm;
+      const fee = extra * db.settings.extraKmRate;
+      const note = safe <= db.settings.freeDeliveryKm
+        ? `${safe.toFixed(1)} KM is within the ${db.settings.freeDeliveryKm} KM free zone → ₹0.`
+        : `${safe.toFixed(1)} KM rounds up to ${billed} KM. Minus ${db.settings.freeDeliveryKm} free KM = ${extra} extra KM × ₹${db.settings.extraKmRate} = ${inr(fee)}.`;
+      return { safe, billed, extra, fee, note };
+    }
+
+    function haversine(lat1, lng1, lat2, lng2) {
+      const rad = d => d * Math.PI / 180;
+      const a = Math.sin(rad(lat2-lat1)/2)**2 + Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(rad(lng2-lng1)/2)**2;
+      return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function catSvg(catId) {
+      const icons = {
+        'stationery': '<rect x="38" y="24" width="44" height="52" rx="4" fill="#b91c1c"/><rect x="44" y="30" width="32" height="40" rx="2" fill="#fff"/><line x1="50" y1="40" x2="70" y2="40" stroke="#e4e4e7" stroke-width="3"/><line x1="50" y1="50" x2="70" y2="50" stroke="#e4e4e7" stroke-width="3"/><line x1="50" y1="60" x2="64" y2="60" stroke="#b91c1c" stroke-width="3"/>',
+        'clothes': '<path d="M40 28L52 22H68L80 28L90 44L76 50V76H44V50L30 44L40 28Z" fill="#b91c1c"/><path d="M52 22C54 30 66 30 68 22" stroke="#fff" stroke-width="3" fill="none"/>',
+        'mobile-accessories': '<rect x="44" y="18" width="32" height="64" rx="6" fill="#18181b"/><rect x="48" y="25" width="24" height="44" rx="2" fill="#fee2e2"/><circle cx="60" cy="75" r="2.5" fill="#fff"/>',
+        'jewellery': '<circle cx="60" cy="54" r="20" stroke="#b91c1c" stroke-width="5" fill="none"/><polygon points="60,22 70,34 60,42 50,34" fill="#b91c1c"/><circle cx="60" cy="54" r="6" fill="#fca5a5"/>',
+        'snacks': '<path d="M32 48H88L78 78H42L32 48Z" fill="#b91c1c"/><circle cx="48" cy="40" r="7" fill="#fca5a5"/><circle cx="62" cy="36" r="8" fill="#dc2626"/><circle cx="74" cy="41" r="6" fill="#fca5a5"/>',
+        'fast-food': '<path d="M30 46C30 30 90 30 90 46H30Z" fill="#b91c1c"/><rect x="28" y="50" width="64" height="8" rx="3" fill="#fca5a5"/><rect x="28" y="61" width="64" height="7" rx="3" fill="#18181b"/><rect x="30" y="71" width="60" height="8" rx="4" fill="#b91c1c"/>'
+      };
+      return `<svg viewBox="0 0 120 100" width="120" height="100" aria-hidden="true">${icons[catId] || icons.stationery}</svg>`;
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function go(view) { state.view = view; render(); window.scrollTo({top:0, behavior:'smooth'}); }
+    function jumpSection(id) {
+      if (state.view !== 'home') { state.view = 'home'; render(); setTimeout(() => document.getElementById(id)?.scrollIntoView({behavior:'smooth'}), 50); }
+      else { document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+    }
+    function openCategory(slug) { state.catSlug = slug; state.search = ''; state.view = 'category'; render(); window.scrollTo({top:0, behavior:'smooth'}); }
+    function toggleSearch() { document.getElementById('search-panel').classList.toggle('hidden'); }
+    function onSearchInput(v) { state.search = v; render(); }
+    function clearSearch() { state.search = ''; document.getElementById('search-input').value = ''; render(); }
+
+    function addToCart(pid) {
+      const p = db.products.find(x => x.id === pid);
+      if (!p || p.stock <= 0) return;
+      const ex = state.cart.find(c => c.pid === pid);
+      if (ex) ex.qty = Math.min(p.stock, ex.qty + 1);
+      else state.cart.push({ pid, qty: 1 });
+      updateHeader();
+      toast('Added ' + p.name + ' to cart');
+    }
+    function buyNow(pid) { addToCart(pid); go('checkout'); }
+    function setQty(pid, q) {
+      if (q <= 0) state.cart = state.cart.filter(c => c.pid !== pid);
+      else {
+        const p = db.products.find(x => x.id === pid);
+        const item = state.cart.find(c => c.pid === pid);
+        if (item && p) item.qty = Math.min(p.stock, q);
+      }
+      updateHeader();
+      renderCartDrawer();
+    }
+
+    function openCart() { renderCartDrawer(); document.getElementById('cart-modal').classList.remove('hidden'); }
+    function closeCart() { document.getElementById('cart-modal').classList.add('hidden'); }
+
+    function renderCartDrawer() {
+      const rows = state.cart.map(ci => {
+        const p = db.products.find(x => x.id === ci.pid);
+        return p ? { p, qty: ci.qty, sp: selling(p), total: selling(p) * ci.qty } : null;
+      }).filter(Boolean);
+      const total = rows.reduce((s, r) => s + r.total, 0);
+      const count = rows.reduce((s, r) => s + r.qty, 0);
+      document.getElementById('cart-subtitle').textContent = `${count} items · Free delivery within ${db.settings.freeDeliveryKm} KM`;
+      if (!rows.length) {
+        document.getElementById('cart-body').innerHTML = `<p style="text-align:center;color:var(--subtle);padding:48px 16px;">Your shopping bag is empty.</p>`;
+        document.getElementById('cart-foot').innerHTML = `<button class="btn btn-primary btn-block" onclick="closeCart()">Continue Shopping</button>`;
+        return;
+      }
+      document.getElementById('cart-body').innerHTML = rows.map(r => `
+        <div class="cart-row">
+          <div style="flex:1;min-width:0;">
+            <strong style="font-size:13px;display:block;">${esc(r.p.name)}</strong>
+            <small style="color:var(--subtle);" class="tnum">${inr(r.sp)} each</small>
+          </div>
+          <div class="qty-box">
+            <button onclick="setQty('${esc(r.p.id)}', ${r.qty-1})">−</button>
+            <span class="tnum">${r.qty}</span>
+            <button onclick="setQty('${esc(r.p.id)}', ${r.qty+1})">+</button>
+          </div>
+          <strong class="tnum" style="font-size:13px;min-width:60px;text-align:right;">${inr(r.total)}</strong>
+        </div>`).join('');
+      document.getElementById('cart-foot').innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px;" class="tnum">
+          <span>Items Total</span><span>${inr(total)}</span>
+        </div>
+        <small style="color:var(--subtle);">Delivery charge (₹0 up to ${db.settings.freeDeliveryKm} KM, ₹${db.settings.extraKmRate}/extra KM) calculated at checkout.</small>
+        <button class="btn btn-primary btn-lg btn-block" onclick="closeCart();go('checkout')">Proceed to Checkout</button>`;
+    }
+
+    function useGPS(cb) {
+      if (!navigator.geolocation) { toast('Geolocation not supported in this browser.'); return; }
+      navigator.geolocation.getCurrentPosition(pos => {
+        const raw = haversine(SHOP_LAT, SHOP_LNG, pos.coords.latitude, pos.coords.longitude);
+        state.distKm = Math.round(raw * ROAD_FACTOR * 100) / 100;
+        state.lat = pos.coords.latitude;
+        state.lng = pos.coords.longitude;
+        state.liveShared = true;
+        toast(`GPS distance: ${state.distKm.toFixed(1)} KM from Gola Bazar`);
+        if (cb) cb(); else render();
+      }, () => toast('Location permission denied. Pick a landmark or move the slider.'));
+    }
+
+    function prodCardHtml(p) {
+      const sp = selling(p);
+      const disc = sp < p.price ? Math.round(((p.price - sp) / p.price) * 100) : 0;
+      const oos = p.stock <= 0;
+      return `
+        <article class="card card-hover">
+          <div class="art-box">
+            ${catSvg(p.cat)}
+            ${disc > 0 && !oos ? `<span class="save-tag tnum">Save ${disc}%</span>` : ''}
+          </div>
+          <div class="card-body">
+            <div class="meta">${esc(catName(p.cat))} · ${oos ? '<span style="color:var(--red-700);">Out of stock</span>' : p.stock + ' in stock'}</div>
+            <h3 class="prod-title">${esc(p.name)}</h3>
+            <div style="font-size:12px;color:var(--subtle);margin-top:4px;">${esc(p.unit)}</div>
+            <div class="price-row tnum">
+              <span class="price">${inr(sp)}</span>
+              ${disc > 0 ? `<span class="mrp">${inr(p.price)}</span>` : ''}
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-outline" ${oos?'disabled':''} onclick="addToCart('${esc(p.id)}')">Add to Cart</button>
+              <button class="btn btn-primary" ${oos?'disabled':''} onclick="buyNow('${esc(p.id)}')">Buy Now</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderHome() {
+      let list = db.products.slice();
+      const q = state.search.trim().toLowerCase();
+      if (q) list = list.filter(p => p.name.toLowerCase().includes(q) || catName(p.cat).toLowerCase().includes(q));
+      else if (state.filter === 'featured') list = list.filter(p => p.feat);
+      else if (state.filter === 'best') list = list.filter(p => p.best);
+      else if (state.filter === 'offers') list = list.filter(p => p.discount && p.discount < p.price);
+
+      const fq = calcFee(state.distKm);
+      const feeRows = [1,2,3,4,5,6,10].map(km => {
+        const r = calcFee(km);
+        return `<tr class="${Math.ceil(state.distKm)===km?'tr-highlight':''}">
+          <td class="tnum">${km} KM</td>
+          <td class="tnum">${r.extra===0 ? '0 KM (Free zone)' : r.extra+' KM × ₹'+db.settings.extraKmRate}</td>
+          <td class="right tnum" style="color:${r.fee===0?'var(--ink)':'var(--red-700)'};font-weight:600;">${r.fee===0?'₹0 (FREE)':inr(r.fee)}</td>
+        </tr>`;
+      }).join('');
+
+      return `
+        <section class="hero">
+          <div class="container hero-grid">
+            <div>
+              <div class="kicker">URBAN GOLA · Gola Bazar, India</div>
+              <h1 class="serif">Everything Gola Bazar needs, delivered home.</h1>
+              <p>Shop Stationery, Clothes, Mobile Accessories, Jewellery, Snacks, and fresh Fast Food from Ayush &amp; Anuj's trusted local store.</p>
+              <div class="hero-cta">
+                <button class="btn btn-white btn-lg" onclick="openCategory('all')">Explore Collection →</button>
+                <button class="btn btn-lg" style="border-color:rgba(255,255,255,0.35);color:#fff;background:transparent;" onclick="jumpSection('delivery')">₹0 Delivery within ${db.settings.freeDeliveryKm} KM</button>
+              </div>
+              <div class="hero-tagline">URBAN GOLA – Your Local Shopping &amp; Delivery Store · Shop Easy • Order Fast • Home Delivery</div>
+            </div>
+            <div class="hero-card">
+              ${db.categories.slice(0,4).map(c => `<button class="hero-tile" onclick="openCategory('${esc(c.id)}')">${esc(c.name)}<small>${db.products.filter(p=>p.cat===c.id).length} items</small></button>`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <div class="value-strip">
+          <div class="container value-grid">
+            <div class="value-item"><strong>Free up to ${db.settings.freeDeliveryKm} KM</strong><span>₹0 delivery inside Gola Bazar</span></div>
+            <div class="value-item"><strong class="tnum">₹${db.settings.extraKmRate} per extra KM</strong><span>Rounded up to next whole KM</span></div>
+            <div class="value-item"><strong>COD, UPI &amp; Wallet</strong><span>Flexible local payment options</span></div>
+            <div class="value-item"><strong>Owners Ayush &amp; Anuj</strong><span class="mono">9695176228 · 9118270901</span></div>
+          </div>
+        </div>
+
+        <section id="categories" class="section">
+          <div class="container">
+            <div class="section-head">
+              <div><div class="section-label">Shop by Category</div><h2 class="section-title serif">Six Essentials, One Local Store</h2></div>
+              <button class="btn btn-outline" onclick="openCategory('all')">View All Products</button>
+            </div>
+            <div class="grid-3">
+              ${db.categories.map(c => `
+                <button class="card card-hover" style="text-align:left;cursor:pointer;" onclick="openCategory('${esc(c.id)}')">
+                  <div class="art-box">${catSvg(c.id)}</div>
+                  <div class="card-body">
+                    <h3 style="font-size:18px;font-weight:600;margin-bottom:4px;">${esc(c.name)}</h3>
+                    <p style="font-size:12px;color:var(--subtle);">${esc(c.desc)}</p>
+                  </div>
+                </button>`).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="section" style="border-top:1px solid var(--line);">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <div class="section-label">Curated Catalog</div>
+                <h2 class="section-title serif">${q ? 'Search Results' : 'Featured & Best Sellers'}</h2>
+              </div>
+              <div class="seg-tabs">
+                ${[['featured','Featured'],['best','Best Sellers'],['offers','Special Offers'],['all','All']].map(([id,lbl])=>
+                  `<button class="seg-tab ${state.filter===id && !q?'active':''}" onclick="state.filter='${id}';state.search='';render()">${lbl}</button>`
+                ).join('')}
+              </div>
+            </div>
+            <div class="grid-3">${list.slice(0,9).map(prodCardHtml).join('') || '<p>No products matched your search.</p>'}</div>
+          </div>
+        </section>
+
+        <section id="delivery" class="section section-alt">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <div class="section-label">Delivery Pricing Policy</div>
+                <h2 class="section-title serif">How the ₹${db.settings.extraKmRate} per KM delivery rule works</h2>
+                <p class="section-sub">Up to <strong>${db.settings.freeDeliveryKm} KM is completely FREE (₹0)</strong>. Above ${db.settings.freeDeliveryKm} KM, partial distances are <strong>rounded up to the next whole KM</strong> and billed at <strong>₹${db.settings.extraKmRate} per extra KM</strong>. Example: 2.1 KM → 3 KM → ₹${db.settings.extraKmRate}.</p>
+              </div>
+              <button class="btn btn-primary" onclick="useGPS()">Use My Current Location</button>
+            </div>
+            <div class="grid-2" style="align-items:start;">
+              <div class="panel">
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;">
+                  <label for="dist-range"><strong>Test Distance from Gola Bazar</strong></label>
+                  <span class="mono tnum" style="font-weight:700;">${state.distKm.toFixed(1)} KM</span>
+                </div>
+                <input id="dist-range" type="range" min="0.5" max="15" step="0.1" value="${Math.min(15,state.distKm)}" style="width:100%;accent-color:var(--red-700);" oninput="state.distKm=Number(this.value);state.liveShared=false;render()" />
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin:14px 0;">
+                  ${LANDMARKS.slice(0,6).map(l=>`<button class="btn btn-outline" style="min-height:32px;padding:4px 10px;font-size:11px;" onclick="state.distKm=${l.km};state.liveShared=false;render()">${esc(l.label)} (${l.km} km)</button>`).join('')}
+                </div>
+                <div class="alert alert-red" style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                  <span style="font-size:13px;">${fq.note}</span>
+                  <strong class="tnum" style="font-size:24px;color:var(--red-700);flex-shrink:0;">${fq.fee===0?'₹0':inr(fq.fee)}</strong>
+                </div>
+              </div>
+              <div class="panel" style="padding:0;overflow:hidden;">
+                <table>
+                  <thead><tr><th>Distance</th><th>Extra KM (After ${db.settings.freeDeliveryKm} KM)</th><th class="right">Delivery Fee</th></tr></thead>
+                  <tbody>${feeRows}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="support" class="section">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <div class="section-label">Customer Support</div>
+                <h2 class="section-title serif">Direct help from our Gola Bazar team</h2>
+                <p class="section-sub">Call or WhatsApp owners Ayush and Anuj directly, or send an inquiry below.</p>
+              </div>
+            </div>
+            <div class="grid-2" style="align-items:start;">
+              <div style="display:flex;flex-direction:column;gap:16px;">
+                <div class="grid-2">
+                  <div class="panel">
+                    <div class="meta">First Owner</div>
+                    <h3 style="font-size:18px;margin-bottom:4px;">Ayush</h3>
+                    <div class="mono tnum" style="font-size:13px;color:var(--muted);margin-bottom:12px;">+91 9695176228</div>
+                    <div style="display:flex;gap:8px;">
+                      <a class="btn btn-primary" style="flex:1;" href="tel:+919695176228">Call</a>
+                      <a class="btn btn-outline" style="flex:1;" href="https://wa.me/919695176228" target="_blank" rel="noopener">WhatsApp</a>
+                    </div>
+                  </div>
+                  <div class="panel">
+                    <div class="meta">Second Owner</div>
+                    <h3 style="font-size:18px;margin-bottom:4px;">Anuj</h3>
+                    <div class="mono tnum" style="font-size:13px;color:var(--muted);margin-bottom:12px;">+91 9118270901</div>
+                    <div style="display:flex;gap:8px;">
+                      <a class="btn btn-primary" style="flex:1;" href="tel:+919118270901">Call</a>
+                      <a class="btn btn-outline" style="flex:1;" href="https://wa.me/919118270901" target="_blank" rel="noopener">WhatsApp</a>
+                    </div>
+                  </div>
+                </div>
+                <div class="panel" style="font-size:13px;color:var(--muted);">
+                  <strong style="color:var(--ink);display:block;margin-bottom:6px;">Store Address &amp; Hours</strong>
+                  ${esc(db.settings.address)}<br/>Open Daily · 8:30 AM – 9:30 PM
+                </div>
+                <div class="panel" style="font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:8px;">
+                  <strong style="color:var(--ink);">Quick FAQ</strong>
+                  <div><strong>Why is 2.1 KM billed ₹${db.settings.extraKmRate}?</strong> Because any partial kilometre above ${db.settings.freeDeliveryKm} KM rounds up to the next full KM (3 KM − ${db.settings.freeDeliveryKm} free KM = 1 extra KM).</div>
+                  <div><strong>Payment options:</strong> Cash on Delivery, UPI (${esc(db.settings.upiId)}), and Wallet.</div>
+                </div>
+              </div>
+              <form class="panel" style="display:flex;flex-direction:column;gap:12px;background:var(--surface);" onsubmit="submitSupport(event)">
+                <h3 class="serif" style="font-size:22px;">Send a Support Message</h3>
+                <div class="grid-2">
+                  <div class="field"><label>Your Name *</label><input name="name" required class="input" placeholder="Full name"/></div>
+                  <div class="field"><label>Mobile Number *</label><input name="mobile" required class="input" placeholder="10-digit mobile"/></div>
+                </div>
+                <div class="field"><label>Order ID (Optional)</label><input name="orderId" class="input mono" placeholder="e.g. UG-2026-1001"/></div>
+                <div class="field"><label>Message *</label><textarea name="message" required class="textarea" placeholder="How can we help?"></textarea></div>
+                <button class="btn btn-primary btn-lg" type="submit">Submit Support Request</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function submitSupport(e) {
+      e.preventDefault();
+      const f = e.target;
+      const ticket = {
+        id: 'SUP-' + (db.tseq++),
+        name: f.name.value.trim(),
+        mobile: f.mobile.value.trim(),
+        orderId: f.orderId.value.trim().toUpperCase(),
+        message: f.message.value.trim(),
+        status: 'Open',
+        createdAt: new Date().toISOString()
+      };
+      db.tickets.unshift(ticket);
+      saveDB();
+      f.reset();
+      toast(`Support ticket ${ticket.id} submitted!`);
+    }
+
+    function renderCategory() {
+      const cat = state.catSlug === 'all' ? null : db.categories.find(c => c.id === state.catSlug);
+      let list = db.products.filter(p => !cat || p.cat === cat.id);
+      if (state.search.trim()) {
+        const q = state.search.toLowerCase();
+        list = list.filter(p => p.name.toLowerCase().includes(q));
+      }
+      return `
+        <section class="section">
+          <div class="container">
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px;">
+              <button class="btn ${state.catSlug==='all'?'btn-primary':'btn-outline'}" onclick="openCategory('all')">All Categories</button>
+              ${db.categories.map(c=>`<button class="btn ${state.catSlug===c.id?'btn-primary':'btn-outline'}" onclick="openCategory('${esc(c.id)}')">${esc(c.name)}</button>`).join('')}
+            </div>
+            <h1 class="section-title serif" style="margin-bottom:8px;">${cat ? esc(cat.name) : 'All Products'}</h1>
+            <p class="section-sub" style="margin-bottom:28px;">${cat ? esc(cat.desc) : 'Complete URBAN GOLA Gola Bazar catalog.'}</p>
+            <div class="grid-3">${list.map(prodCardHtml).join('') || '<p>No items in this category.</p>'}</div>
+          </div>
+        </section>`;
+    }
+
+    function renderCheckout() {
+      const rows = state.cart.map(ci => {
+        const p = db.products.find(x => x.id === ci.pid);
+        return p ? { p, qty: ci.qty, sp: selling(p), mrp: p.price * ci.qty, total: selling(p) * ci.qty } : null;
+      }).filter(Boolean);
+      if (!rows.length) return `<section class="section"><div class="container" style="text-align:center;"><h1 class="serif">Your cart is empty</h1><br/><button class="btn btn-primary" onclick="openCategory('all')">Browse Products</button></div></section>`;
+      const subtotal = rows.reduce((s, r) => s + r.mrp, 0);
+      const itemsTotal = rows.reduce((s, r) => s + r.total, 0);
+      const discount = Math.max(0, subtotal - itemsTotal);
+      const fq = calcFee(state.distKm);
+      const grand = itemsTotal + fq.fee;
+      return `
+        <section class="section">
+          <div class="container">
+            <button class="btn btn-ghost" onclick="go('home')" style="margin-bottom:16px;">← Back to store</button>
+            <h1 class="section-title serif" style="margin-bottom:24px;">Checkout</h1>
+            <form class="grid-2" style="align-items:start;grid-template-columns:1.25fr 0.75fr;" onsubmit="placeOrder(event)">
+              <div style="display:flex;flex-direction:column;gap:18px;">
+                <div class="panel" style="display:flex;flex-direction:column;gap:12px;">
+                  <h3>1. Customer &amp; Delivery Details</h3>
+                  <div class="grid-2">
+                    <div class="field"><label>Full Name *</label><input name="name" required class="input" value="${esc(state.user?.name||'')}" /></div>
+                    <div class="field"><label>Mobile Number *</label><input name="mobile" required class="input" value="${esc(state.user?.mobile||'')}" placeholder="10-digit mobile"/></div>
+                  </div>
+                  <div class="field"><label>Complete Delivery Address *</label><textarea name="address" required class="textarea" placeholder="House/shop number, street, Gola Bazar">${esc(state.user?.address||'')}</textarea></div>
+                  <div class="grid-2">
+                    <div class="field"><label>Landmark</label><input name="landmark" class="input" value="${esc(state.user?.landmark||'')}" /></div>
+                    <div class="field"><label>Delivery Instructions</label><input name="instructions" class="input" /></div>
+                  </div>
+                </div>
+                <div class="panel" style="display:flex;flex-direction:column;gap:12px;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                    <h3>2. Distance &amp; Delivery Fee</h3>
+                    <button type="button" class="btn btn-primary" onclick="useGPS()">Use My Current Location</button>
+                  </div>
+                  <input type="range" min="0.5" max="15" step="0.1" value="${Math.min(15,state.distKm)}" style="width:100%;accent-color:var(--red-700);" oninput="state.distKm=Number(this.value);state.liveShared=false;render()" />
+                  <div class="alert alert-red" style="font-size:12px;">${fq.note}</div>
+                </div>
+                <div class="panel" style="display:flex;flex-direction:column;gap:12px;">
+                  <h3>3. Payment Method</h3>
+                  <div class="field">
+                    <select name="payment" class="select">
+                      <option value="COD">Cash on Delivery (COD)</option>
+                      <option value="UPI">UPI (${esc(db.settings.upiId)})</option>
+                      <option value="WALLET">Urban Gola Wallet</option>
+                    </select>
+                  </div>
+                  <div class="field"><label>UPI Reference (if paying via UPI)</label><input name="payref" class="input mono" placeholder="Optional UTR number" /></div>
+                </div>
+              </div>
+              <aside class="panel" style="display:flex;flex-direction:column;gap:12px;">
+                <h3 class="serif" style="font-size:22px;">Order Summary</h3>
+                ${rows.map(r=>`<div style="display:flex;justify-content:space-between;font-size:13px;" class="tnum"><span>${esc(r.p.name)} × ${r.qty}</span><strong>${inr(r.total)}</strong></div>`).join('')}
+                <div style="border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px;font-size:13px;" class="tnum">
+                  <div style="display:flex;justify-content:space-between;color:var(--muted);"><span>Subtotal (MRP)</span><span>${inr(subtotal)}</span></div>
+                  <div style="display:flex;justify-content:space-between;color:var(--red-700);"><span>Discount</span><span>−${inr(discount)}</span></div>
+                  <div style="display:flex;justify-content:space-between;color:var(--muted);"><span>Delivery (${fq.safe.toFixed(1)} KM → ${fq.billed} KM)</span><span>${fq.fee===0?'₹0 (FREE)':inr(fq.fee)}</span></div>
+                  <div style="display:flex;justify-content:space-between;font-weight:700;font-size:18px;border-top:1px solid var(--line);padding-top:8px;"><span>Grand Total</span><span style="color:var(--red-700);">${inr(grand)}</span></div>
+                </div>
+                <button class="btn btn-primary btn-lg btn-block" type="submit">Place Order · ${inr(grand)}</button>
+              </aside>
+            </form>
+          </div>
+        </section>`;
+    }
+
+    function placeOrder(e) {
+      e.preventDefault();
+      const f = e.target;
+      const items = state.cart.map(ci => {
+        const p = db.products.find(x => x.id === ci.pid);
+        return p ? { id: p.id, name: p.name, qty: ci.qty, price: selling(p), lineTotal: selling(p) * ci.qty } : null;
+      }).filter(Boolean);
+      const fq = calcFee(state.distKm);
+      const itemsTotal = items.reduce((s, i) => s + i.lineTotal, 0);
+      items.forEach(it => { const p = db.products.find(x => x.id === it.id); if (p) p.stock = Math.max(0, p.stock - it.qty); });
+      const order = {
+        id: 'UG-' + new Date().getFullYear() + '-' + (db.seq++),
+        name: f.name.value.trim(),
+        mobile: f.mobile.value.trim(),
+        address: f.address.value.trim(),
+        landmark: f.landmark.value.trim(),
+        instructions: f.instructions.value.trim(),
+        payment: f.payment.value,
+        payref: f.payref.value.trim(),
+        distKm: fq.safe,
+        delivery: fq.fee,
+        itemsTotal,
+        grandTotal: itemsTotal + fq.fee,
+        items,
+        status: 'Order Placed',
+        createdAt: new Date().toISOString()
+      };
+      db.orders.unshift(order);
+      saveDB();
+      state.cart = [];
+      state.lastOrder = order;
+      state.trackId = order.id;
+      go('success');
+    }
+
+    function renderSuccess() {
+      const o = state.lastOrder;
+      if (!o) return renderHome();
+      return `<section class="section"><div class="container" style="max-width:560px;"><div class="panel" style="text-align:center;padding:36px;">
+        <div class="section-label">Order Confirmed</div>
+        <h1 class="serif" style="font-size:32px;margin-bottom:8px;">Thank you, ${esc(o.name)}!</h1>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:20px;">Save your Order ID to track delivery status anytime.</p>
+        <div class="alert" style="text-align:left;margin-bottom:20px;" class="tnum">
+          <div><strong>Order ID:</strong> <span class="mono" style="color:var(--red-700);">${esc(o.id)}</span></div>
+          <div><strong>Status:</strong> ${esc(o.status)}</div>
+          <div><strong>Payment:</strong> ${esc(o.payment)}</div>
+          <div><strong>Grand Total:</strong> ${inr(o.grandTotal)} (incl. ${inr(o.delivery)} delivery)</div>
+        </div>
+        <button class="btn btn-primary btn-lg" onclick="go('track')">Track Order</button>
+      </div></div></section>`;
+    }
+
+    function renderTrack() {
+      const o = state.trackId ? db.orders.find(x => x.id.toUpperCase() === state.trackId.toUpperCase()) : null;
+      const idx = o ? STATUS_SEQ.indexOf(o.status) : -1;
+      return `<section class="section"><div class="container" style="max-width:780px;">
+        <div class="section-label">Live Order Tracking</div>
+        <h1 class="section-title serif" style="margin-bottom:18px;">Track Your Order</h1>
+        <div style="display:flex;gap:8px;margin-bottom:24px;">
+          <input id="track-input" class="input mono" value="${esc(state.trackId)}" placeholder="Enter Order ID (e.g. UG-2026-1001)" />
+          <button class="btn btn-primary" onclick="state.trackId=document.getElementById('track-input').value.trim();render()">Track</button>
+        </div>
+        ${state.trackId && !o ? `<div class="alert alert-red">Order ID "${esc(state.trackId)}" not found.</div>` : ''}
+        ${o ? `<div class="panel">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--line);padding-bottom:14px;">
+            <div><div class="mono" style="font-size:18px;font-weight:700;">${esc(o.id)}</div><small style="color:var(--subtle);">${esc(o.name)} · ${esc(o.payment)}</small></div>
+            <div style="text-align:right;"><strong style="color:var(--red-700);">${esc(o.status)}</strong><div class="tnum" style="font-weight:700;">${inr(o.grandTotal)}</div></div>
+          </div>
+          ${o.status === 'Cancelled' ? '<div class="alert" style="margin-top:16px;">This order was cancelled.</div>' :
+            `<div class="tracker-steps">${STATUS_SEQ.map((s,i)=>`<div class="step-node ${i<=idx?'done':''}"><div class="step-circle">${i+1}</div><div>${s}</div></div>`).join('')}</div>`}
+          <div style="font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;">
+            ${o.items.map(it=>`${esc(it.name)} × ${it.qty} (${inr(it.lineTotal)})`).join(', ')}
+          </div>
+        </div>` : ''}
+      </div></section>`;
+    }
+
+    function renderAccount() {
+      if (state.user && state.user.role === 'customer') {
+        const myOrders = db.orders.filter(o => o.mobile === state.user.mobile);
+        return `<section class="section"><div class="container">
+          <div class="section-head"><div><h1 class="section-title serif">Welcome, ${esc(state.user.name)}</h1><p class="mono" style="font-size:13px;color:var(--subtle);">+91 ${esc(state.user.mobile)}</p></div><button class="btn btn-outline" onclick="state.user=null;go('home')">Logout</button></div>
+          <div class="panel"><h3 style="margin-bottom:12px;">Order History (${myOrders.length})</h3>
+            ${myOrders.length ? myOrders.map(o=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f4f4f5;">
+              <div><strong class="mono">${esc(o.id)}</strong><div style="font-size:12px;color:var(--subtle);">${esc(o.status)} · ${inr(o.grandTotal)}</div></div>
+              <button class="btn btn-outline" onclick="state.trackId='${esc(o.id)}';go('track')">Track</button></div>`).join('') : '<p style="color:var(--subtle);font-size:13px;">No orders yet.</p>'}
+          </div>
+        </div></section>`;
+      }
+      return `<section class="section"><div class="container" style="max-width:460px;">
+        <div class="panel" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="section-label">Customer Account</div>
+          <h1 class="serif" style="font-size:28px;">Sign In or Register</h1>
+          <form style="display:flex;flex-direction:column;gap:12px;" onsubmit="customerAuth(event)">
+            <div class="field"><label>Full Name (for new account)</label><input name="name" class="input" placeholder="Your name"/></div>
+            <div class="field"><label>Mobile Number *</label><input name="mobile" required class="input" placeholder="10-digit mobile"/></div>
+            <div class="field"><label>Saved Address</label><input name="address" class="input" placeholder="Gola Bazar address"/></div>
+            <button class="btn btn-primary btn-lg" type="submit">Continue</button>
+          </form>
+        </div>
+      </div></section>`;
+    }
+    function customerAuth(e) {
+      e.preventDefault();
+      const f = e.target;
+      const m = f.mobile.value.replace(/\D/g, '');
+      if (AUTHORIZED_ADMINS[m]) { toast('Use Admin Login for owner numbers.'); return; }
+      let c = db.customers.find(x => x.mobile === m);
+      if (!c) { c = { name: f.name.value.trim() || 'Customer', mobile: m, address: f.address.value.trim() }; db.customers.push(c); saveDB(); }
+      state.user = Object.assign({ role: 'customer' }, c);
+      toast('Signed in as ' + state.user.name);
+      go('account');
+    }
+
+    function renderAdminLogin() {
+      return `<section class="section"><div class="container" style="max-width:440px;">
+        <button class="btn btn-ghost" onclick="go('home')" style="margin-bottom:12px;">← Back to store</button>
+        <div class="panel" style="display:flex;flex-direction:column;gap:14px;">
+          <div class="section-label">Authorized Store Owners Only</div>
+          <h1 class="serif" style="font-size:28px;">Admin OTP Login</h1>
+          ${state.otpStep === 'mobile' ? `
+            <form style="display:flex;flex-direction:column;gap:12px;" onsubmit="requestOtp(event)">
+              <div class="field"><label>Admin Mobile Number</label><input name="mobile" required class="input mono" placeholder="9695176228 or 9118270901"/></div>
+              <button class="btn btn-primary btn-lg" type="submit">Send OTP</button>
+            </form>` : `
+            <div class="alert alert-amber">Demo Preview OTP for <strong>${esc(AUTHORIZED_ADMINS[state.otpMobile]?.name)}</strong>: <strong class="mono" style="font-size:18px;letter-spacing:0.15em;">${state.otpCode}</strong></div>
+            <form style="display:flex;flex-direction:column;gap:12px;" onsubmit="verifyOtp(event)">
+              <div class="field"><label>Enter 6-Digit OTP</label><input name="otp" required maxlength="6" class="input mono" placeholder="123456"/></div>
+              <button class="btn btn-primary btn-lg" type="submit">Verify &amp; Open Admin Dashboard</button>
+            </form>`}
+        </div>
+      </div></section>`;
+    }
+    function requestOtp(e) {
+      e.preventDefault();
+      const m = e.target.mobile.value.replace(/\D/g, '');
+      if (!AUTHORIZED_ADMINS[m]) { toast('Access denied. Only Ayush & Anuj numbers are authorized.'); return; }
+      state.otpMobile = m;
+      state.otpCode = String(Math.floor(100000 + Math.random() * 900000));
+      state.otpStep = 'otp';
+      render();
+    }
+    function verifyOtp(e) {
+      e.preventDefault();
+      if (e.target.otp.value.trim() !== state.otpCode) { toast('Incorrect OTP.'); return; }
+      state.user = { role: 'admin', mobile: state.otpMobile, name: AUTHORIZED_ADMINS[state.otpMobile].name };
+      state.otpStep = 'mobile';
+      go('admin');
+    }
+
+    function renderAdmin() {
+      if (!state.user || state.user.role !== 'admin') return renderAdminLogin();
+      const rev = db.orders.filter(o => o.status !== 'Cancelled').reduce((s, o) => s + o.grandTotal, 0);
+      const pending = db.orders.filter(o => o.status !== 'Delivered' && o.status !== 'Cancelled').length;
+      const delivered = db.orders.filter(o => o.status === 'Delivered').length;
+      const cancelled = db.orders.filter(o => o.status === 'Cancelled').length;
+      return `<section class="section" style="background:var(--surface);min-height:70vh;"><div class="container">
+        <div class="section-head">
+          <div><div class="section-label">Admin Dashboard · ${esc(state.user.name)}</div><h1 class="section-title serif">URBAN GOLA Control Panel</h1></div>
+          <div style="display:flex;gap:8px;"><button class="btn btn-outline" onclick="go('home')">View Store</button><button class="btn btn-primary" onclick="state.user=null;go('home')">Logout</button></div>
+        </div>
+        <div class="grid-4" style="margin-bottom:24px;">
+          <div class="panel"><div class="meta">Total Revenue</div><strong class="tnum" style="font-size:24px;">${inr(rev)}</strong></div>
+          <div class="panel"><div class="meta">Total Orders</div><strong class="tnum" style="font-size:24px;">${db.orders.length}</strong><div class="meta">${pending} pending · ${delivered} delivered</div></div>
+          <div class="panel"><div class="meta">Products</div><strong class="tnum" style="font-size:24px;">${db.products.length}</strong><div class="meta">${db.categories.length} categories</div></div>
+          <div class="panel"><div class="meta">Customers / Cancelled</div><strong class="tnum" style="font-size:24px;">${db.customers.length} / ${cancelled}</strong></div>
+        </div>
+        <div class="seg-tabs" style="margin-bottom:20px;">
+          ${[['overview','Orders'],['products','Products'],['delivery','Delivery Charges'],['support','Support Tickets']].map(([id,l])=>
+            `<button class="seg-tab ${state.adminTab===id?'active':''}" onclick="state.adminTab='${id}';render()">${l}</button>`
+          ).join('')}
+        </div>
+        ${state.adminTab==='overview' ? `<div class="panel">${db.orders.length ? db.orders.map(o=>`
+          <div style="padding:14px 0;border-bottom:1px solid #f4f4f5;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+            <div><strong class="mono">${esc(o.id)}</strong> · ${esc(o.name)} (${esc(o.mobile)})<div style="font-size:12px;color:var(--muted);">${esc(o.address)} · ${esc(o.payment)} · ${inr(o.grandTotal)}</div></div>
+            <select class="select" style="width:auto;" onchange="setOrderStatus('${esc(o.id)}',this.value)">
+              ${ALL_STATUSES.map(st=>`<option ${o.status===st?'selected':''}>${st}</option>`).join('')}
+            </select>
+          </div>`).join('') : '<p style="color:var(--subtle);">No orders yet.</p>'}</div>` : ''}
+        ${state.adminTab==='products' ? `<div class="grid-2" style="align-items:start;grid-template-columns:1fr 1.6fr;">
+          <form class="panel" style="display:flex;flex-direction:column;gap:10px;" onsubmit="saveProd(event)">
+            <h3>Add Product</h3>
+            <select name="cat" class="select">${db.categories.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select>
+            <input name="name" required class="input" placeholder="Product name" />
+            <input name="price" type="number" required class="input" placeholder="MRP (₹)" />
+            <input name="discount" type="number" class="input" placeholder="Discount price (₹)" />
+            <input name="stock" type="number" required value="20" class="input" placeholder="Stock" />
+            <button class="btn btn-primary" type="submit">Add Product</button>
+          </form>
+          <div class="panel" style="padding:0;overflow:hidden;"><table><thead><tr><th>Product</th><th>Category</th><th class="right">Price</th><th class="right">Stock</th><th></th></tr></thead><tbody>
+            ${db.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(catName(p.cat))}</td><td class="right tnum">${inr(selling(p))}</td><td class="right tnum">${p.stock}</td><td class="right"><button class="btn btn-ghost" onclick="delProd('${esc(p.id)}')">Delete</button></td></tr>`).join('')}
+          </tbody></table></div>
+        </div>` : ''}
+        ${state.adminTab==='delivery' ? `<form class="panel" style="max-width:480px;display:flex;flex-direction:column;gap:12px;" onsubmit="saveSettings(event)">
+          <h3>Delivery Charge Settings</h3>
+          <div class="field"><label>Free Delivery Radius (KM)</label><input name="free" type="number" step="0.5" value="${db.settings.freeDeliveryKm}" class="input"/></div>
+          <div class="field"><label>Extra Charge per KM (₹)</label><input name="rate" type="number" value="${db.settings.extraKmRate}" class="input"/></div>
+          <div class="field"><label>UPI ID</label><input name="upi" value="${esc(db.settings.upiId)}" class="input mono"/></div>
+          <button class="btn btn-primary" type="submit">Save Delivery Settings</button>
+        </form>` : ''}
+        ${state.adminTab==='support' ? `<div class="panel">${db.tickets.length ? db.tickets.map(t=>`
+          <div style="padding:12px 0;border-bottom:1px solid #f4f4f5;">
+            <strong class="mono">${esc(t.id)}</strong> · ${esc(t.name)} (${esc(t.mobile)})
+            <p style="font-size:13px;color:var(--muted);margin-top:4px;">${esc(t.message)}</p>
+          </div>`).join('') : '<p style="color:var(--subtle);">No support tickets yet.</p>'}</div>` : ''}
+      </div></section>`;
+    }
+
+    function setOrderStatus(id, st) { const o = db.orders.find(x => x.id === id); if (o) { o.status = st; saveDB(); toast('Updated ' + id); render(); } }
+    function saveProd(e) {
+      e.preventDefault(); const f = e.target;
+      db.products.unshift({ id: 'p'+Date.now(), cat: f.cat.value, name: f.name.value.trim(), price: Number(f.price.value), discount: f.discount.value ? Number(f.discount.value) : null, stock: Number(f.stock.value), unit: '1 Unit', feat: false, best: false });
+      saveDB(); toast('Product added'); render();
+    }
+    function delProd(id) { db.products = db.products.filter(p => p.id !== id); saveDB(); toast('Product removed'); render(); }
+    function saveSettings(e) {
+      e.preventDefault(); const f = e.target;
+      db.settings.freeDeliveryKm = Number(f.free.value);
+      db.settings.extraKmRate = Number(f.rate.value);
+      db.settings.upiId = f.upi.value.trim();
+      saveDB(); updateHeader(); toast('Settings saved'); render();
+    }
+
+    function updateHeader() {
+      document.getElementById('cart-count').textContent = state.cart.reduce((s, c) => s + c.qty, 0);
+      document.getElementById('account-btn').textContent = state.user ? state.user.name : 'Account';
+      document.getElementById('promo-km').textContent = db.settings.freeDeliveryKm;
+      document.getElementById('promo-rate').textContent = db.settings.extraKmRate;
+      document.getElementById('year').textContent = new Date().getFullYear();
+      document.getElementById('footer-cats').innerHTML = db.categories.map(c=>`<button onclick="openCategory('${esc(c.id)}')">${esc(c.name)}</button>`).join('');
+    }
+
+    function render() {
+      updateHeader();
+      const map = { home: renderHome, category: renderCategory, checkout: renderCheckout, success: renderSuccess, track: renderTrack, account: renderAccount, 'admin-login': renderAdminLogin, admin: renderAdmin };
+      document.getElementById('app').innerHTML = (map[state.view] || renderHome)();
+    }
+
+    render();
+  </script>
+</body>
+</html>

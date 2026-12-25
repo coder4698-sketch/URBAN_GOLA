@@ -1,0 +1,6 @@
+{
+  "name": "URBAN GOLA",
+  "description": "Your Local Shopping & Delivery Store in Gola Bazar — Stationery, Clothes, Mobile Accessories, Jewellery, Snacks, and Fast Food with live distance-based home delivery.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
